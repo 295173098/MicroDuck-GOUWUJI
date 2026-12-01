@@ -1,5 +1,7 @@
 # GOUWUJI HAT Rev A
 
+采用独立躯干 IMU 的新版见 [HAT Rev B](../hat-rev-b/README.md) 与 [IMU2DXL Rev A](../imu2dxl-rev-a/README.md)。
+
 Rev A 基于 Pollen Robotics 的 Robot HAT B1，沿用 65.0 × 30.9 mm 外形、1.0 mm 标称板厚和四层板结构。安装孔、40 针主板接头与 U11（BMI088）的装配位置沿用 B1。[B1 源设计](https://github.com/pollen-robotics/elec_RPI_Robot_HAT/tree/4de107991cd1b9ea79f58ba8d56ea1b3dfbf3ac3) · [Apache-2.0](../../LICENSE)
 
 [KiCad 9 工程](elec_RPI_Robot_HAT.kicad_pro) · [原理图](elec_RPI_Robot_HAT.kicad_sch) · [PCB](elec_RPI_Robot_HAT.kicad_pcb) · [整板 3D](../models/gowuji-hat-rev-a.stl) · [顶面彩色预览](../models/gowuji-hat-rev-a-front.png)

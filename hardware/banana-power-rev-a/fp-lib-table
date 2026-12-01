@@ -1,0 +1,4 @@
+(fp_lib_table
+  (lib (name "banana") (type "KiCad") (uri "${KIPRJMOD}/banana.pretty") (options "") (descr "Banana power board footprints"))
+  (lib (name "Gowuji") (type "KiCad") (uri "${KIPRJMOD}/../hat-rev-a/Gowuji.pretty") (options "") (descr "GOUWUJI connectors"))
+)

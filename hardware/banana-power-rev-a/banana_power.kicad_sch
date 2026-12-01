@@ -1,0 +1,412 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "4c1f2a3b-7d5e-4a6f-9b0c-1d2e3f4a5b6c")
+	(paper "A4")
+	(title_block
+		(title "GOUWUJI BANANA")
+		(date "2026-11-30")
+		(rev "A")
+		(comment 1 "Battery pickup board: banana plugs, latching power switch, solder-wire output pads")
+	)
+	(lib_symbols
+		(symbol "Gowuji:Banana_Plug"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "BT"
+				(at 0 2.54 0)
+				(effects (font (size 1.27 1.27)) (justify left bottom))
+			)
+			(property "Value" "Banana_Plug"
+				(at 0 -2.54 0)
+				(effects (font (size 1.27 1.27)) (justify left top))
+			)
+			(property "Footprint" "banana:Banana_Plug_4mm"
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property "Description" "4 mm PCB-mount banana plug used as NP-F550 battery contact, plug pointing down, through hole. Pad and drill to be verified against the real part."
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(symbol "Banana_Plug_0_1"
+				(rectangle
+					(start -2.54 1.27)
+					(end 2.54 -1.27)
+					(stroke (width 0.2586) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol "Banana_Plug_1_1"
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "~" (effects (font (size 1.27 1.27))))
+					(number "1" (effects (font (size 1.27 1.27))))
+				)
+			)
+		)
+		(symbol "Gowuji:SW_Latch"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "SW"
+				(at 0 2.54 0)
+				(effects (font (size 1.27 1.27)) (justify left bottom))
+			)
+			(property "Value" "SW_Latch"
+				(at 0 -2.54 0)
+				(effects (font (size 1.27 1.27)) (justify left top))
+			)
+			(property "Footprint" "banana:SW_Latch_2P_6mm"
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property "Description" "6 mm round latching push-button power switch, SPST, 2 pins, 2.54 mm pitch. Outline and pitch to be verified against the real part."
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(symbol "SW_Latch_0_1"
+				(rectangle
+					(start -2.54 1.27)
+					(end 2.54 -1.27)
+					(stroke (width 0.2586) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol "SW_Latch_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "~" (effects (font (size 1.27 1.27))))
+					(number "1" (effects (font (size 1.27 1.27))))
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "~" (effects (font (size 1.27 1.27))))
+					(number "2" (effects (font (size 1.27 1.27))))
+				)
+			)
+		)
+		(symbol "Gowuji:Wire_Pad"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "P"
+				(at 0 2.54 0)
+				(effects (font (size 1.27 1.27)) (justify left bottom))
+			)
+			(property "Value" "Wire_Pad"
+				(at 0 -2.54 0)
+				(effects (font (size 1.27 1.27)) (justify left top))
+			)
+			(property "Footprint" "banana:Wire_Terminal"
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property "Description" "Solder pad for hand-soldered output wire to the HAT"
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(symbol "Wire_Pad_0_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -1.27)
+					(stroke (width 0.2586) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol "Wire_Pad_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "~" (effects (font (size 1.27 1.27))))
+					(number "1" (effects (font (size 1.27 1.27))))
+				)
+			)
+		)
+		)
+	(symbol
+		(lib_id "Gowuji:Banana_Plug")
+		(at 63.5 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a1b2c3d4-0001-4a5b-8c9d-000000000001")
+		(property "Reference" "BT1"
+			(at 63.5 48.26 0)
+			(effects (font (size 1.27 1.27)) (justify left bottom))
+		)
+		(property "Value" "Banana_Plug_4mm"
+			(at 63.5 53.34 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(property "Footprint" "banana:Banana_Plug_4mm"
+			(at 63.5 50.8 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" "~"
+			(at 63.5 50.8 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Description" "4 mm PCB-mount banana plug used as NP-F550 battery contact, plug pointing down, through hole. Pad and drill to be verified against the real part."
+			(at 63.5 50.8 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1"
+			(uuid "a1b2c3d4-0001-4a5b-8c9d-000000000101")
+		)
+	)
+	(symbol
+		(lib_id "Gowuji:Banana_Plug")
+		(at 63.5 63.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a1b2c3d4-0001-4a5b-8c9d-000000000002")
+		(property "Reference" "BT2"
+			(at 63.5 60.96 0)
+			(effects (font (size 1.27 1.27)) (justify left bottom))
+		)
+		(property "Value" "Banana_Plug_4mm"
+			(at 63.5 66.04 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(property "Footprint" "banana:Banana_Plug_4mm"
+			(at 63.5 63.5 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" "~"
+			(at 63.5 63.5 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Description" "4 mm PCB-mount banana plug used as NP-F550 battery contact, plug pointing down, through hole. Pad and drill to be verified against the real part."
+			(at 63.5 63.5 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1"
+			(uuid "a1b2c3d4-0001-4a5b-8c9d-000000000102")
+		)
+	)
+	(symbol
+		(lib_id "Gowuji:SW_Latch")
+		(at 88.9 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a1b2c3d4-0002-4a5b-8c9d-000000000001")
+		(property "Reference" "SW1"
+			(at 88.9 48.26 0)
+			(effects (font (size 1.27 1.27)) (justify left bottom))
+		)
+		(property "Value" "SW_Latch_2P_6mm"
+			(at 88.9 53.34 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(property "Footprint" "banana:SW_Latch_2P_6mm"
+			(at 88.9 50.8 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" "~"
+			(at 88.9 50.8 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Description" "6 mm round latching push-button power switch, SPST, 2 pins, 2.54 mm pitch. Outline and pitch to be verified against the real part."
+			(at 88.9 50.8 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1"
+			(uuid "a1b2c3d4-0002-4a5b-8c9d-000000000101")
+		)
+		(pin "2"
+			(uuid "a1b2c3d4-0002-4a5b-8c9d-000000000102")
+		)
+	)
+	(symbol
+		(lib_id "Gowuji:Wire_Pad")
+		(at 114.3 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a1b2c3d4-0003-4a5b-8c9d-000000000001")
+		(property "Reference" "P1"
+			(at 116.84 60.0706 0)
+			(effects (font (size 1.27 1.27)) (justify left bottom))
+		)
+		(property "Value" "+BATT 输出"
+			(at 116.84 62.23 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(property "Footprint" "banana:Wire_Terminal"
+			(at 114.3 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" "~"
+			(at 114.3 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Description" "Solder pad for hand-soldered output wire to the HAT"
+			(at 114.3 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1"
+			(uuid "a1b2c3d4-0003-4a5b-8c9d-000000000101")
+		)
+	)
+	(symbol
+		(lib_id "Gowuji:Wire_Pad")
+		(at 114.3 58.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a1b2c3d4-0004-4a5b-8c9d-000000000001")
+		(property "Reference" "P2"
+			(at 116.84 57.5306 0)
+			(effects (font (size 1.27 1.27)) (justify left bottom))
+		)
+		(property "Value" "GND 输出"
+			(at 116.84 59.69 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(property "Footprint" "banana:Wire_Terminal"
+			(at 114.3 58.42 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" "~"
+			(at 114.3 58.42 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Description" "Solder pad for hand-soldered output wire to the HAT"
+			(at 114.3 58.42 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1"
+			(uuid "a1b2c3d4-0004-4a5b-8c9d-000000000101")
+		)
+	)
+	(wire
+		(pts
+			(xy 68.58 50.8)
+			(xy 83.82 50.8)
+		)
+		(stroke (width 0) (type default))
+		(uuid "b1b2c3d4-0001-4a5b-8c9d-000000000001")
+	)
+	(wire
+		(pts
+			(xy 93.98 50.8)
+			(xy 99.06 50.8)
+		)
+		(stroke (width 0) (type default))
+		(uuid "b1b2c3d4-0001-4a5b-8c9d-000000000003")
+	)
+	(wire
+		(pts
+			(xy 99.06 50.8)
+			(xy 99.06 60.96)
+		)
+		(stroke (width 0) (type default))
+		(uuid "b1b2c3d4-0001-4a5b-8c9d-000000000007")
+	)
+	(wire
+		(pts
+			(xy 99.06 60.96)
+			(xy 109.22 60.96)
+		)
+		(stroke (width 0) (type default))
+		(uuid "b1b2c3d4-0001-4a5b-8c9d-000000000005")
+	)
+	(wire
+		(pts
+			(xy 68.58 63.5)
+			(xy 73.66 63.5)
+		)
+		(stroke (width 0) (type default))
+		(uuid "b1b2c3d4-0001-4a5b-8c9d-000000000006")
+	)
+	(wire
+		(pts
+			(xy 73.66 63.5)
+			(xy 73.66 58.42)
+		)
+		(stroke (width 0) (type default))
+		(uuid "b1b2c3d4-0001-4a5b-8c9d-000000000008")
+	)
+	(wire
+		(pts
+			(xy 73.66 58.42)
+			(xy 109.22 58.42)
+		)
+		(stroke (width 0) (type default))
+		(uuid "b1b2c3d4-0001-4a5b-8c9d-000000000004")
+	)
+	(global_label "BATT_RAW"
+		(shape input)
+		(at 76.2 50.8 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "c1b2c3d4-0001-4a5b-8c9d-000000000001")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "+BATT"
+		(shape input)
+		(at 104.14 60.96 180)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "c1b2c3d4-0001-4a5b-8c9d-000000000003")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 104.14 58.42 180)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "c1b2c3d4-0001-4a5b-8c9d-000000000004")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(text "Battery contacts: NP-F550, pad spacing and switch footprint dimensions to be verified against the real parts"
+		(at 63.5 76.2 0)
+		(effects (font (size 1.27 1.27)))
+		(uuid "e1b2c3d4-0001-4a5b-8c9d-000000000001")
+	)
+	(sheet_instances
+		(path "/" (page "1"))
+	)
+	(embedded_fonts no)
+)

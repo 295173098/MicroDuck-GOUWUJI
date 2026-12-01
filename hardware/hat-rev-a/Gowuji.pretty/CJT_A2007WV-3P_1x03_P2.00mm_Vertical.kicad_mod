@@ -16,6 +16,6 @@
   (pad "1" thru_hole rect (at 2 0) (size 1.46 1.46) (drill 0.85) (layers "*.Cu" "*.Mask"))
   (pad "2" thru_hole circle (at 0 0) (size 1.48 1.48) (drill 0.85) (layers "*.Cu" "*.Mask"))
   (pad "3" thru_hole circle (at -2 0) (size 1.40 1.40) (drill 0.85) (layers "*.Cu" "*.Mask"))
-  (model "${KIPRJMOD}/models/cjt-a2007wv-3p.step"
+  (model "${KIPRJMOD}/../hat-rev-a/models/cjt-a2007wv-3p.step"
     (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

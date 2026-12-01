@@ -1,0 +1,4 @@
+(fp_lib_table (version 7)
+  (lib (name "microduck") (type "KiCad") (uri "${KIPRJMOD}/microduck.pretty") (options "") (descr "jyg9 imu_to_dxl project footprints"))
+  (lib (name "Gowuji") (type "KiCad") (uri "${KIPRJMOD}/../hat-rev-a/Gowuji.pretty") (options "") (descr "GOUWUJI connectors"))
+)

@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "Gowuji") (type "KiCad") (uri "${KIPRJMOD}/../hat-rev-a/Gowuji.pretty") (options "") (descr "GOUWUJI HAT connectors")))

@@ -21,6 +21,6 @@
 		(drill 0.50) (layers "*.Cu" "*.Mask"))
 	(pad "2" thru_hole circle (at -0.625 0) (size 0.90 0.90)
 		(drill 0.50) (layers "*.Cu" "*.Mask"))
-	(model "${KIPRJMOD}/models/cjt-a1251wv-2p.step"
+	(model "${KIPRJMOD}/../hat-rev-a/models/cjt-a1251wv-2p.step"
 		(offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

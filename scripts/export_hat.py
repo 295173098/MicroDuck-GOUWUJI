@@ -1,18 +1,16 @@
-"""Generate the GitHub STL views and README preview from the Robot HAT B1 STEP."""
+"""Generate the GitHub 3D models and previews for the MicroDuck boards."""
 
 import argparse
 import hashlib
 import io
 from pathlib import Path
 import re
+import struct
 import subprocess
 from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
-
-import cadquery as cq
-import vtk
 
 
 SOURCE_REVISION = "4de107991cd1b9ea79f58ba8d56ea1b3dfbf3ac3"
@@ -25,6 +23,12 @@ SOURCE_SHA256 = "3c4b0cce3297f59a01d3d0152347c7c1d2964d8904191004a91962b59224f5b
 PI_REFERENCE = "rasp_pi_zero_2_W_with_40_pin_male_connector v4"
 OUTPUT_DIR = Path(__file__).resolve().parents[1] / "hardware" / "models"
 REV_A_PROJECT = OUTPUT_DIR.parent / "hat-rev-a"
+KICAD_BOARDS = {
+    "hat-rev-b": ("elec_RPI_Robot_HAT.kicad_pcb", "gowuji-hat-rev-b", "1.20"),
+    "hat-rev-c": ("elec_RPI_Robot_HAT.kicad_pcb", "gowuji-hat-rev-c-layout", "1.20"),
+    "imu2dxl-rev-a": ("imu_to_dxl.kicad_pcb", "gowuji-imu2dxl-rev-a", "0.82"),
+    "banana-power-rev-a": ("banana_power.kicad_pcb", "gowuji-banana-power-rev-a", "0.90"),
+}
 
 
 def download_step(directory):
@@ -49,6 +53,8 @@ def export_stl(shape, destination, tolerance):
 
 
 def render_preview(assembly, destination, *, mask_color=None, print_texture=None):
+    import vtk
+
     renderer = vtk.vtkRenderer()
     background = (0.98, 0.96, 0.92) if mask_color else (0.95, 0.97, 0.98)
     renderer.SetBackground(*background)
@@ -110,6 +116,8 @@ def render_preview(assembly, destination, *, mask_color=None, print_texture=None
 
 
 def add_print_texture(renderer, bounds, image_path):
+    import vtk
+
     # STEP reverses the PCB drawing's Y direction; VTK reads the PNG bottom-up.
     surface = vtk.vtkPlaneSource()
     z = bounds.zmax + 0.012
@@ -175,11 +183,15 @@ def render_front_print(kicad_cli, pcb, destination, print_ink):
 
 
 def component_box(size, center):
+    import cadquery as cq
+
     return cq.Workplane("XY").box(*size).translate(center).val()
 
 
 def build_amp_model(destination):
     """Model the CJT A2007WV-3P envelope and pin positions for assembly review."""
+    import cadquery as cq
+
     plastic = cq.Color(0.88, 0.86, 0.80)
     metal = cq.Color(0.72, 0.68, 0.52)
     # The model's +Y maps to -Y in the KiCad footprint drawing.
@@ -198,6 +210,8 @@ def build_amp_model(destination):
 
 def build_audio_model(destination):
     """Model the CJT A1251WV-2P vertical connector from its dimensional drawing."""
+    import cadquery as cq
+
     housing = component_box((4.30, 3.20, 4.70), (0, -0.4, 2.35))
     cavity = component_box((3.55, 2.38, 4.4), (0, -0.4, 3.55))
     key_slot = component_box((1.1, 0.65, 1.25), (0, 1.02, 4.30))
@@ -208,6 +222,8 @@ def build_audio_model(destination):
 
 
 def prepare_rev_a_models(scratch, b1_step):
+    import cadquery as cq
+
     models = REV_A_PROJECT / "models"
     models.mkdir(exist_ok=True)
     amp = models / "cjt-a2007wv-3p.step"
@@ -227,6 +243,8 @@ def prepare_rev_a_models(scratch, b1_step):
 
 
 def export_rev_a(scratch, kicad_cli, b1_step):
+    import cadquery as cq
+
     prepare_rev_a_models(scratch, b1_step)
     pcb = REV_A_PROJECT / "elec_RPI_Robot_HAT.kicad_pcb"
     step = scratch / "gowuji-hat-rev-a.step"
@@ -261,18 +279,79 @@ def export_rev_a(scratch, kicad_cli, b1_step):
     return ("gowuji-hat-rev-a.stl", "gowuji-hat-rev-a.png", front.name)
 
 
+
+def compact_stl(source, destination):
+    """Keep KiCad's mesh geometry and write it in binary STL for GitHub."""
+    with source.open("rb") as stream:
+        header = stream.read(84)
+    if len(header) == 84 and source.stat().st_size == 84 + 50 * struct.unpack_from("<I", header, 80)[0]:
+        destination.write_bytes(source.read_bytes())
+    else:
+        triangle = struct.Struct("<12fH")
+        count = 0
+        facet = []
+        with source.open(encoding="ascii") as stream, destination.open("wb") as output:
+            output.write(b"KiCad STL".ljust(84, b"\0"))
+            for line in stream:
+                tokens = line.split()
+                if tokens[:2] == ["facet", "normal"]:
+                    facet = [float(value) for value in tokens[2:]]
+                elif tokens[:1] == ["vertex"]:
+                    facet.extend(float(value) for value in tokens[1:])
+                elif tokens == ["endfacet"]:
+                    output.write(triangle.pack(*facet, 0))
+                    count += 1
+            if not count:
+                raise RuntimeError(f"No triangles in {source.name}")
+            output.seek(80)
+            output.write(struct.pack("<I", count))
+
+    if destination.stat().st_size >= 10_000_000:
+        raise RuntimeError(f"{destination.name} exceeds GitHub's 10 MB 3D preview limit")
+
+
+def export_kicad_board(scratch, kicad_cli, board_key):
+    filename, stem, preview_zoom = KICAD_BOARDS[board_key]
+    pcb = OUTPUT_DIR.parent / board_key / filename
+    native_stl = scratch / "native.stl"
+    model = scratch / f"{stem}.stl"
+    subprocess.run(
+        [kicad_cli, "pcb", "export", "stl", "--subst-models", "--no-dnp",
+         "--output", str(native_stl), str(pcb)],
+        check=True,
+    )
+    compact_stl(native_stl, model)
+    previews = {"top": f"{stem}.png"}
+    if board_key == "hat-rev-c":
+        previews["bottom"] = f"{stem}-back.png"
+    for side, preview in previews.items():
+        subprocess.run(
+            [kicad_cli, "pcb", "render", "--side", side, "--width", "1400", "--height", "860",
+             "--background", "opaque", "--quality", "high", "--zoom", preview_zoom,
+             "--output", str(scratch / preview), str(pcb)],
+            check=True,
+        )
+    return model.name, *previews.values()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step", type=Path, help="use an extracted B1 STEP file")
-    parser.add_argument("--rev-a", action="store_true", help="export the redesigned KiCad board")
-    parser.add_argument("--kicad-cli", default="kicad-cli", help="KiCad CLI executable for Rev A")
+    board = parser.add_mutually_exclusive_group()
+    board.add_argument("--rev-a", action="store_true", help="export the Rev A HAT")
+    board.add_argument("--board", choices=KICAD_BOARDS, help="export a revised KiCad board")
+    parser.add_argument("--kicad-cli", default="kicad-cli", help="KiCad CLI executable")
     args = parser.parse_args()
 
     with TemporaryDirectory() as scratch:
         scratch = Path(scratch)
-        if args.rev_a:
+        if args.board:
+            outputs = export_kicad_board(scratch, args.kicad_cli, args.board)
+        elif args.rev_a:
             outputs = export_rev_a(scratch, args.kicad_cli, args.step)
         else:
+            import cadquery as cq
+
             step = args.step or download_step(scratch)
             board = cq.Assembly.importStep(str(step))
             board.remove(PI_REFERENCE)
